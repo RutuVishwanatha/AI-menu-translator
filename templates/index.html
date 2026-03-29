@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Translator for Travelers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg-shape bg-shape-1"></div>
+  <div class="bg-shape bg-shape-2"></div>
+
+  <main class="app-shell">
+    <header class="hero">
+      <p class="kicker">Hackathon Build</p>
+      <h1>Menu Translator for Travelers</h1>
+      <p class="subtitle">Upload a menu photo to extract, translate, and explain dishes in plain English.</p>
+    </header>
+
+    <section class="panel upload-panel">
+      <div id="uploadTab" class="upload-tab active">
+        <form id="uploadForm">
+          <label for="menuImage" class="file-label">Choose menu image</label>
+          <input id="menuImage" name="menu_image" type="file" accept="image/*" required />
+          <label for="targetLanguage" class="file-label">Translate To</label>
+          <select id="targetLanguage" name="target_language">
+            <option value="en" selected>English</option>
+            <option value="hi">Hindi</option>
+            <option value="kn">Kannada</option>
+            <option value="fr">French</option>
+            <option value="es">Spanish</option>
+            <option value="de">German</option>
+            <option value="it">Italian</option>
+            <option value="pt">Portuguese</option>
+            <option value="ar">Arabic</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="zh-CN">Chinese (Simplified)</option>
+          </select>
+          <button type="submit" id="submitBtn">Process Menu</button>
+        </form>
+      </div>
+
+      <div class="tab-switcher">
+        <button id="uploadTabBtn" class="tab-btn active">Upload File</button>
+        <button id="cameraTabBtn" class="tab-btn">Live Camera</button>
+      </div>
+
+      <div id="cameraTab" class="camera-tab hidden">
+        <div class="camera-container">
+          <video id="liveCamera" class="live-camera" playsinline></video>
+          <canvas id="overlayCanvas" class="overlay-canvas"></canvas>
+          <div id="hoverTooltip" class="hover-tooltip hidden">
+            <p id="tooltipText"></p>
+            <p id="tooltipTags"></p>
+          </div>
+        </div>
+        <div class="camera-controls">
+          <button id="startCameraBtn" type="button">Start Camera</button>
+          <button id="stopCameraBtn" type="button" class="hidden">Stop Camera</button>
+          <button id="capturePhotoBtn" type="button" class="hidden">Capture Photo</button>
+        </div>
+        <label for="cameraLanguage" class="file-label">Translate To</label>
+        <select id="cameraLanguage" name="camera_language">
+          <option value="en" selected>English</option>
+          <option value="hi">Hindi</option>
+          <option value="kn">Kannada</option>
+          <option value="fr">French</option>
+          <option value="es">Spanish</option>
+          <option value="de">German</option>
+          <option value="it">Italian</option>
+          <option value="pt">Portuguese</option>
+          <option value="ar">Arabic</option>
+          <option value="ja">Japanese</option>
+          <option value="ko">Korean</option>
+          <option value="zh-CN">Chinese (Simplified)</option>
+        </select>
+      </div>
+
+      <p id="status" class="status">Ready.</p>
+    </section>
+
+    <section class="panel results-panel hidden" id="resultsPanel">
+      <div class="language-pill">Detected language: <strong id="detectedLanguage">-</strong></div>
+
+      <div>
+        <h2>Uploaded Menu</h2>
+        <img id="menuPreview" class="menu-preview" alt="Uploaded menu preview" />
+      </div>
+
+      <div class="text-grid">
+        <article>
+          <h2>Original Text</h2>
+          <pre id="originalText"></pre>
+        </article>
+        <article>
+          <div class="translated-header-row">
+            <h2 id="translatedTitle">Translated Text</h2>
+            <select id="resultsLanguageSwitch" class="results-language-switch"></select>
+          </div>
+          <pre id="translatedText"></pre>
+        </article>
+      </div>
+
+      <div>
+        <h2>Translated Menu View</h2>
+        <p class="subtitle menu-note">Same menu order, translated to your selected language, with food tags on the right.</p>
+        <div id="menuRows" class="menu-rows"></div>
+      </div>
+
+      <div>
+        <h2>Dish Details</h2>
+        <div id="itemsContainer" class="items"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

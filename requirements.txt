@@ -1,0 +1,8 @@
+Flask==3.1.0
+pytesseract==0.3.13
+Pillow==11.1.0
+langdetect==1.0.9
+deep-translator==1.11.4
+openai==1.61.1
+python-dotenv==1.0.1
+requests==2.32.3
